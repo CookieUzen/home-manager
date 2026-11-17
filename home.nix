@@ -178,7 +178,7 @@
         ollama = {
           api = "openai-completions";
           apiKey = "ollama";
-          baseUrl = "http://localhost:11434/v1";
+          baseUrl = "http://strix:11434/v1";
           models = [
             {
               id = "fredrezones55/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive:latest";
