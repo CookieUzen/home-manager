@@ -106,6 +106,11 @@
     interactiveShellInit = ''
       fish_vi_key_bindings  # turn on vim mode
       set fish_greeting""  # disable initial fish greeting
+      # auto-unlock gopass when spawned by the pi /unlock command, then close the tab
+      if set -q HERDR_UNLOCK
+        gopass age agent unlock
+        exit
+      end
     '';
 
   };
