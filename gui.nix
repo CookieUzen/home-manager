@@ -36,38 +36,38 @@
   };
 
   # Browser
-  programs.floorp = {
-    enable = true;
-    policies = {
-      ExtensionSettings = {
-        "*".installation_mode = "force_installed"; # blocks all addons except the ones specified below
-        # uBlock Origin:
-        "uBlock0@raymondhill.net" = {
-          install_url = "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi";
-          installation_mode = "force_installed";
-          private_browsing =  true;
-        };
-        # bitwarden
-        "{446900e4-71c2-419f-a6a7-df9c091e268b}" = {
-          install_url = "https://addons.mozilla.org/firefox/downloads/latest/bitwarden-password-manager/latest.xpi";
-          installation_mode = "force_installed";
-          private_browsing =  true;
-        };
-        # kagi
-        "search@kagi.com" = {
-          install_url = "https://addons.mozilla.org/firefox/downloads/latest/kagi-search-for-firefox/latest.xpi";
-          installation_mode = "force_installed";
-          private_browsing =  true;
-        };
-        # Vimium
-        "{d7742d87-e61d-4b78-b8a1-b469842139fa}" = {
-          install_url = "https://addons.mozilla.org/firefox/downloads/latest/vimium-ff/latest.xpi";
-          installation_mode = "force_installed";
-        };
-      };
-      DisableAccounts = true;
-    };
-  };
+  # programs.floorp = {
+  #   enable = true;
+  #   policies = {
+  #     ExtensionSettings = {
+  #       "*".installation_mode = "force_installed"; # blocks all addons except the ones specified below
+  #       # uBlock Origin:
+  #       "uBlock0@raymondhill.net" = {
+  #         install_url = "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi";
+  #         installation_mode = "force_installed";
+  #         private_browsing =  true;
+  #       };
+  #       # bitwarden
+  #       "{446900e4-71c2-419f-a6a7-df9c091e268b}" = {
+  #         install_url = "https://addons.mozilla.org/firefox/downloads/latest/bitwarden-password-manager/latest.xpi";
+  #         installation_mode = "force_installed";
+  #         private_browsing =  true;
+  #       };
+  #       # kagi
+  #       "search@kagi.com" = {
+  #         install_url = "https://addons.mozilla.org/firefox/downloads/latest/kagi-search-for-firefox/latest.xpi";
+  #         installation_mode = "force_installed";
+  #         private_browsing =  true;
+  #       };
+  #       # Vimium
+  #       "{d7742d87-e61d-4b78-b8a1-b469842139fa}" = {
+  #         install_url = "https://addons.mozilla.org/firefox/downloads/latest/vimium-ff/latest.xpi";
+  #         installation_mode = "force_installed";
+  #       };
+  #     };
+  #     DisableAccounts = true;
+  #   };
+  # };
 
   # tailscale
   services.trayscale = {
@@ -107,11 +107,14 @@
     enable = true;
     extraPortals = with pkgs; [
       xdg-desktop-portal-gtk
+      kdePackages.xdg-desktop-portal-kde
     ];
     config = {
       common = {
-        default = [ "gtk" ];
+        default = [ "kde" "gtk" ];
         "org.freedesktop.impl.portal.FileChooser" = "gtk";
+        "org.freedesktop.impl.portal.ScreenCast" = "kde";
+        "org.freedesktop.impl.portal.Screenshot" = "kde";
       };
     };
   };
