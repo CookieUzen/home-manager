@@ -19,10 +19,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
-    agenix = {
-      url = "github:ryantm/agenix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     # nix-flatpack \
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest"; # latest stable
     # Niri
@@ -32,7 +28,7 @@
     };
   };
 
-  outputs = { nixpkgs, home-manager, nixvim, plasma-manager, nix-flatpak, agenix, niri, ... }:
+  outputs = { nixpkgs, home-manager, nixvim, plasma-manager, nix-flatpak, niri, ... }:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
@@ -62,7 +58,6 @@
             niri.homeModules.niri
             ./niri.nix
 
-            agenix.homeManagerModules.default
           ];
 
           # Optionally use extraSpecialArgs

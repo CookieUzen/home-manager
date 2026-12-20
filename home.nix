@@ -41,6 +41,7 @@
     pkgs.unzip
     pkgs.unar
     pkgs.age
+    pkgs.gopass
 
     pkgs.nps
 
@@ -93,17 +94,6 @@
     EDITOR = "nvim";
     ZK_SHELL = "/bin/sh";
     devbox_no_prompt = "true";  # devbox stuff
-    KAGI_API_KEY_FILE = config.age.secrets.kagi-api-key.path;
-  };
-
-  # Manage secrets
-  age = {
-    identityPaths = [ "/home/uzen/.ssh/id_ed25519" ];
-    secrets = {
-      kagi-api-key = {
-        file = secrets/kagi-api-key.age;
-      };
-    };
   };
 
   # Let Home Manager install and manage itself.
